@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>senthamizhselvan | Personal Website</title>
+  <meta name="description" content="Portfolio of Naveen — skills, achievements, and contact details." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🚀</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ====== Design Tokens ====== */
+    :root {
+      --bg: #0b0f1a;
+      --bg-soft: #0f1629;
+      --card: #121a30;
+      --text: #e8eefc;
+      --muted: #a9b6d3;
+      --accent: #6aa6ff;
+      --accent-2: #9b59ff;
+      --ok: #27ae60;
+      --warn: #f39c12;
+      --danger: #e74c3c;
+      --ring: rgba(106, 166, 255, 0.45);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 18px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8ff;
+        --bg-soft: #eef2ff;
+        --card: #ffffff;
+        --text: #101629;
+        --muted: #44506b;
+        --accent: #2f6fff;
+        --accent-2: #7a3cff;
+        --shadow: 0 10px 30px rgba(33, 57, 130, 0.15);
+      }
+    }
+
+    /* ====== Base ====== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text); background: radial-gradient(1200px 600px at 80% -10%, rgba(154, 89, 255, .15), transparent),
+                                 radial-gradient(1000px 500px at -10% 10%, rgba(47, 111, 255, .15), transparent),
+                                 var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 94%); margin: 0 auto; }
+
+    /* ====== Header / Nav ====== */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(8px);
+      background: linear-gradient(180deg, rgba(10,14,25,.85), rgba(10,14,25,.35));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display:flex; align-items:center; gap: 12px; font-weight: 800; letter-spacing: .3px; }
+    .brand .logo { width: 38px; height: 38px; display:grid; place-items:center; border-radius: 11px;
+                   background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); }
+    .nav a.btn {
+      padding: 10px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-weight: 600; border: none; box-shadow: var(--shadow); display: inline-flex; align-items:center; gap:10px;
+    }
+    .nav .links { display:flex; gap: 18px; align-items:center; }
+    .nav .links a { color: var(--text); opacity:.9; }
+    .nav .links a:hover { opacity: 1; }
+
+    /* ====== Hero ====== */
+    .hero { padding: 80px 0 40px; }
+    .hero-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items:center; }
+    .tag { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius: 999px; font-size: 12px; letter-spacing:.25px;
+           background: rgba(106,166,255,.15); color: var(--accent); border: 1px solid rgba(106,166,255,.35); }
+    h1 { font-size: clamp(32px, 4vw, 54px); line-height: 1.1; margin: 14px 0; }
+    .subtitle { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); margin-bottom: 22px; }
+    .hero-cta { display:flex; flex-wrap: wrap; gap:12px; }
+    .button {
+      display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius: 12px; font-weight: 700; border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color: var(--text); backdrop-filter: blur(6px);
+    }
+    .button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; border: none; }
+
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); padding:22px; border-radius: var(--radius);
+                 border: 1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    .hero-stats { display:grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 16px; }
+    .stat { background: var(--card); padding:16px; border-radius: 14px; border:1px solid rgba(255,255,255,.06); text-align:center; }
+    .stat span { display:block; font-size: 22px; font-weight: 800; }
+    .stat small { color: var(--muted); }
+
+    /* ====== Sections ====== */
+    section { padding: 56px 0; }
+    .section-title { font-size: 28px; margin: 0 0 6px; }
+    .section-sub { color: var(--muted); margin: 0 0 22px; }
+
+    /* ====== Skills ====== */
+    .skills-grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .skill-card { background: var(--card); padding:18px; border-radius: 16px; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    .chips { display:flex; flex-wrap: wrap; gap:8px; margin-top: 12px; }
+    .chip { padding:6px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); font-size: 13px; }
+
+    .meter { height: 9px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+    .meter > i { display:block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: var(--value, 50%); }
+
+    /* ====== Achievements ====== */
+    .achievements { display:grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .ach-card { background: var(--card); padding:18px; border-radius: 16px; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    .ach-card h4 { margin: 8px 0 6px; }
+    .ach-card p { margin: 0; color: var(--muted); }
+
+    /* ====== Contact ====== */
+    .contact { display:grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .card { background: var(--card); padding:18px; border-radius: 16px; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    label { display:block; font-weight: 600; margin: 8px 0 6px; }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border:1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: var(--text); }
+    textarea { min-height: 120px; resize: vertical; }
+    form .row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    form .actions { display:flex; gap: 10px; align-items:center; }
+
+    /* ====== Footer ====== */
+    footer { padding: 28px 0 50px; color: var(--muted); text-align:center; }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px) {
+      .hero-grid, .contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      .skills-grid, .achievements { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .skills-grid, .achievements { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .nav .links { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🔹</div>
+        <div>
+          <div style="font-size:14px; color:var(--muted); line-height:1;">Portfolio</div>
+          <div style="font-size:18px; line-height:1.1">senthamizhselvan</div>
+        </div>
+      </div>
+      <div class="links">
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact" title="Get in touch">Say Hi 👋</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Open to Work · Full‑time / Freelance</span>
+        <h1>Hi, I'm <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent;">senthamizhselvan</span> — I build clean, modern web experiences.</h1>
+        <p class="subtitle">Crafting responsive websites and simple apps with a focus on performance, accessibility, and delightful UX.</p>
+        <div class="hero-cta">
+          <a class="button primary" href="#contact">Contact Me</a>
+          <a class="button" href="./Naveen_Resume.pdf" download>Download Résumé</a>
+          <a class="button" href="#skills">See Skills</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span>3+ yrs</span><small>Experience</small></div>
+          <div class="stat"><span>25+</span><small>Projects</small></div>
+          <div class="stat"><span>100%</span><small>On‑time delivery</small></div>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Profile highlight">
+        <h3 style="margin:0 0 6px">About Me</h3>
+        <p style="margin:0; color:var(--muted)">Front‑end developer based in India, turning ideas into fast, responsive products. Comfortable across HTML, CSS, JavaScript, and modern tooling.</p>
+        <ul style="margin:14px 0 0 18px; color:var(--muted)">
+          <li>Strong with semantic HTML & accessible UI</li>
+          <li>Reusable component design & CSS architecture</li>
+          <li>API integration, basic backend, and deployment</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Skills ====== -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">A snapshot of my toolbox and comfort levels.</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Frontend</h3>
+          <div class="chips">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript (ES6+)</span>
+            <span class="chip">Responsive Design</span>
+            <span class="chip">Accessibility</span>
+          </div>
+          <div class="meter" title="HTML/CSS"><i style="--value: 92%"></i></div>
+          <div class="meter" title="JavaScript"><i style="--value: 80%"></i></div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Frameworks</h3>
+          <div class="chips">
+            <span class="chip">React</span>
+            <span class="chip">Tailwind</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Express</span>
+          </div>
+          <div class="meter" title="React"><i style="--value: 75%"></i></div>
+          <div class="meter" title="Node/Express"><i style="--value: 65%"></i></div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Tools & Other</h3>
+          <div class="chips">
+            <span class="chip">Git & GitHub</span>
+            <span class="chip">REST APIs</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Vite</span>
+            <span class="chip">Firebase</span>
+          </div>
+          <div class="meter" title="Git"><i style="--value: 85%"></i></div>
+          <div class="meter" title="Design to Code"><i style="--value: 70%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Achievements ====== -->
+  <section id="achievements">
+    <div class="container">
+      <h2 class="section-title">Achievements</h2>
+      <p class="section-sub">Some highlights I’m proud of.</p>
+      <div class="achievements">
+        <article class="ach-card">
+          <div>🏆</div>
+          <h4>Hackathon Winner (2024)</h4>
+          <p>Led a 4‑person team to build a real‑time task app; shipped MVP in 24 hours.</p>
+        </article>
+        <article class="ach-card">
+          <div>🚀</div>
+          <h4>Performance Boost</h4>
+          <p>Optimized a client site to score 95+ on Lighthouse across pages.</p>
+        </article>
+        <article class="ach-card">
+          <div>📈</div>
+          <h4>Open‑Source Contributor</h4>
+          <p>Contributed UI fixes and docs to popular React/Tailwind repos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contact ====== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Let’s build something great. I usually reply within a day.</p>
+      <div class="contact">
+        <div class="card">
+          <form action="mailto:tamiltamil143pain@gmail.com" method="post" enctype="text/plain">
+            <div class="row">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" placeholder="name" required />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="name" required />
+              </div>
+            </div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project..."></textarea>
+            <div class="actions" style="margin-top:14px">
+              <button class="button primary" type="submit">Send Message</button>
+              <button class="button" type="reset">Reset</button>
+            </div>
+            <p style="color:var(--muted); font-size:13px; margin-top:10px;">Tip: Update the email address in the form action to your real email.</p>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Direct Contact</h3>
+          <p style="margin:6px 0; color:var(--muted)">Prefer a quick DM? Reach me via:</p>
+          <ul style="margin:0 0 12px 18px;">
+            <li>Email: <a href="mailto:tamiltamil143pain@gmail.com">tamiltamil143pain@gmail.com</a></li>
+            <li>Phone/WhatsApp: <a href="https://wa.me/918778765799" target="_blank" rel="noopener">+91 8778765799</a></li>
+            <li>Instagram: <a href="https://instagram.com/the_pain_143" target="_blank" rel="noopener">@the_pain_143</a></li>
+          </ul>
+          <hr style="border-color: rgba(255,255,255,.08); border-style: solid;">
+          <h3>Location</h3>
+          <p style="margin:6px 0; color:var(--muted)">India · Remote friendly · IST (UTC+5:30)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> senthamizhselvan. Built with semantic HTML & modern CSS. ❤️</p>
+      <p><a href="#top" id="backToTop">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth focus for skip links / back to top
+    document.getElementById('backToTop').addEventListener('click', function(e){
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+  <!-- ====== Quick Edit Notes ======
+    1) Replace naveenconnect@example.com and phone number with your own.
+    2) Put your real GitHub/LinkedIn links above.
+    3) Update the stats in the hero (years, projects).
+    4) Drop your PDF résumé into the same folder and name it Naveen_Resume.pdf or change the link.
+    5) Tweak skill meters by changing the inline --value percentage.
+  -->
+</body>
+</html>
